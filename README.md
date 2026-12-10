@@ -4,7 +4,7 @@
 
 ## Features
 
-- 🚀 **Support for multiple HTTP clients**: `httpx` (async, sync) and `requests` (sync)
+- 🚀 **Support for multiple HTTP clients**: `httpx` (async, sync), `httpx2` (async, sync) and `requests` (sync)
 - 📸 **Automatic HTTP interaction capture**: Records both requests and responses
 - 🔒 **Security-aware**: Automatically excludes sensitive headers like authorization and cookies
 - ⚙️ **Configurable**: Control what gets captured and what gets excluded
@@ -22,6 +22,9 @@ For specific HTTP client support:
 ```bash
 # For httpx support
 pip install http-snapshot[httpx]
+
+# For httpx2 support
+pip install http-snapshot[httpx2]
 
 # For requests support
 pip install http-snapshot[requests]
@@ -78,6 +81,16 @@ def test_api_call(http_snapshot, is_recording: bool) -> None:
         assert response.status_code == 200
         assert "users" in response.json()
 ```
+
+#### Using with httpx2
+
+For [httpx2](https://github.com/pydantic/httpx2), import the clients from `http_snapshot.httpx2`. They work like the httpx ones above:
+
+```python
+from http_snapshot.httpx2 import Httpx2AsyncSnapshotClient, Httpx2SyncSnapshotClient
+```
+
+Snapshots have the same format as with httpx, so a test suite can move from httpx to httpx2 without re-recording them.
 
 #### Using with requests (sync)
 
